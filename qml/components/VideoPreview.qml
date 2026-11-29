@@ -30,6 +30,9 @@ Item {
     // Empty gains (the default) keep the single-player behaviour.
     property var trackGains: []
     property int mixTrack: -1
+    // Preview speed (1 = normal), applied to every player so the stems stay
+    // on the video's clock.
+    property real playbackRate: 1
     readonly property bool _editsActive: {
         for (let i = 0; i < trackGains.length; ++i) {
             if (i === mixTrack)
@@ -91,6 +94,7 @@ Item {
     MediaPlayer {
         id: player
         source: root.suspended ? "" : root.fileUrl
+        playbackRate: root.playbackRate
         videoOutput: vout
         // Muted while stems are voiced: this player's default track is the mix
         // the stems are replacing, and both at once would double the audio.
@@ -118,6 +122,7 @@ Item {
         model: root._voicedTracks
         delegate: MediaPlayer {
             source: root.suspended ? "" : root.fileUrl
+            playbackRate: root.playbackRate
             audioOutput: AudioOutput {
                 // -1 (muted track) plays at 0 so toggling it back is instant;
                 // the volume slider tops at 200% but AudioOutput caps at 1.0,
