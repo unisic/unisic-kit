@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit review config. Everything not set here comes from the org-wide
+# defaults in github.com/unisic/coderabbit (inheritance), then schema defaults.
+# The kit has no guideline files of its own: its rules live in the Unisic
+# repository, so they are read from there.
+
+inheritance: true
+
+reviews:
+  profile: assertive
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: >-
+        Conventional Commits: `type(optional scope): subject`, where type is one
+        of feat, fix, refactor, perf, docs, test, build, ci, chore, revert.
+        Imperative mood, about 72 characters at most.
+    custom_checks:
+      - name: Stable public names
+        mode: warning
+        instructions: >-
+          Unisic consumes this module as a git submodule. Fail if the pull
+          request renames or removes a Theme.qml property, a public property,
+          signal or function of a component under qml/, a QML type name, or a
+          public C++ symbol under src/, unless the description states that the
+          matching change in unisic/unisic is made or planned. Additions pass.
+
+knowledge_base:
+  code_guidelines:
+    filePatterns:
+      - files: "unisic:AGENTS.md,unisic:CLAUDE.md"
+        applyTo: "**"
+      - files: "unisic:docs/dev/ui-kit.md"
+        applyTo: "qml/**"
+      - files: "unisic:docs/dev/pipelines.md"
+        applyTo: "src/record/**,src/hotkeys/**,src/capture/**"
+  linked_repositories:
+    - repository: unisic/unisic
+      instructions: >-
+        Main consumer: includes this repository as a git submodule at
+        external/unisic-kit and uses the Unisic.Kit QML module in nearly
+        every QML file. A renamed token, property or C++ symbol here breaks
+        the build or the UI there.
