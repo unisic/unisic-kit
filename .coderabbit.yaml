@@ -30,7 +30,7 @@ reviews:
 knowledge_base:
   code_guidelines:
     filePatterns:
-      - files: "unisic:AGENTS.md,unisic:CLAUDE.md"
+      - files: "unisic:AGENTS.md"
         applyTo: "**"
       - files: "unisic:docs/dev/ui-kit.md"
         applyTo: "qml/**"
