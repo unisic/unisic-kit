@@ -43,6 +43,7 @@ Item {
     }
     onShowChanged: {
         if (show) {
+            tip._snap()
             armTimer.restart()
         } else {
             armTimer.stop()
@@ -59,13 +60,17 @@ Item {
     width: bg.width
     height: bg.height
 
-    // Anchor's top-left in overlay coordinates. `show` is a deliberate binding
-    // dependency: mapToItem is NOT reactive to a scrolling ancestor, so an anchor
-    // inside a GridView/Flickable (the History grid) would otherwise keep its
-    // stale creation-time position and the tip would land far from the button.
-    // Re-reading on every show fixes it — the anchor is static during a hover.
-    readonly property point _a: (show && anchor && parent)
-        ? anchor.mapToItem(parent, 0, 0) : Qt.point(0, 0)
+    // Anchor's top-left in overlay coordinates, snapped on every show: mapToItem
+    // is NOT reactive to a scrolling ancestor (the History grid), so a stale
+    // creation-time position would land the tip far from the button. It is NOT
+    // cleared on hide: a tip that drops to (0,0) while it fades slides to the
+    // top-left corner, which is the jump on minimize/maximize/close.
+    property point _a: Qt.point(0, 0)
+    function _snap() {
+        if (anchor && parent)
+            _a = anchor.mapToItem(parent, 0, 0)
+    }
+    Component.onCompleted: if (show) _snap()
     readonly property bool _above: _a.y > height + 10
     readonly property bool _right: placement === "right"
 
