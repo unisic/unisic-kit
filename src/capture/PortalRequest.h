@@ -1,5 +1,6 @@
 #pragma once
 #include <QObject>
+#include <QString>
 #include <QVariantMap>
 #include <QDBusMessage>
 #include <QDBusConnection>
@@ -25,6 +26,9 @@ public:
     // `bus` lets a caller route the request over a PRIVATE bus connection (the
     // portal keys app identity per connection — see PortalGlobalShortcuts);
     // the Response subscription and request path derive from that connection.
+    // The error text the watchdog completes a request with.
+    static constexpr QLatin1String TimeoutError{"portal request timed out"};
+
     static void send(QDBusMessage msg, const QString &handleToken, Callback cb, QObject *parent,
                      int timeoutMs = 0,
                      const QDBusConnection &bus = QDBusConnection::sessionBus());

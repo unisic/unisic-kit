@@ -73,7 +73,7 @@ void PortalRequest::send(QDBusMessage msg, const QString &handleToken, Callback 
         // a real completion's deleteLater cancels it.
         QTimer::singleShot(timeoutMs, req, [req] {
             req->onResponse(2, {{QStringLiteral("error"),
-                                 QStringLiteral("portal request timed out")}});
+                                 QString(TimeoutError)}});
         });
     }
     QDBusPendingCall call = req->m_bus.asyncCall(msg);
