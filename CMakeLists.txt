@@ -141,6 +141,7 @@ qt_add_qml_module(unisic-kit
         qml/components/UMenuButton.qml
         qml/components/UConfirmDialog.qml
         qml/components/UColorPopup.qml
+        qml/components/UPopupEnter.qml
         qml/components/UHoverTip.qml
         qml/components/UFocusRing.qml
         qml/components/USwitch.qml

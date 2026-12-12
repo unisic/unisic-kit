@@ -6,6 +6,7 @@ import Unisic.Kit
 // which opens a separate Qt-styled window that clashes with the design system.
 // Parent it to Overlay.overlay so it centers over the whole window and dims it.
 Popup {
+    enter: UPopupEnter {}
     id: root
 
     property string title: ""

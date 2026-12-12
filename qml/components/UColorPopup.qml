@@ -8,6 +8,7 @@ import Unisic.Kit
 // froze the whole capture screen. A Popup renders inside the SAME window
 // scene / wl_surface, so it works everywhere the overlay does.
 Popup {
+    enter: UPopupEnter {}
     id: root
 
     property bool showAlpha: false
